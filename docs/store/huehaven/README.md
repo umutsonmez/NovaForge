@@ -67,7 +67,7 @@ NASIL OYNANIR
 • Mevsimlik etkinlikler ve özel ödüller.
 • Bulmaca çözdükçe pigment kazan, altı dünyayı aşama aşama canlandır.
 • Koleksiyon: şişe, sıvı, palet, tema, parçacık ve dekor.
-• Takıldığında geri al, ipucu ve ek tüp.
+• Takıldığında ipucu ya da ek boş tüp. Dökülen geri alınmaz; her hamle önemli.
 • Karanlık mod, renk körlüğü için renk sembolleri ve hareketi azaltma seçeneği.
 • İnternetsiz oynanır, her yaşa uygundur.
 
@@ -98,7 +98,7 @@ FEATURES
 • Seasonal events with exclusive rewards.
 • Earn pigment as you solve and restore six worlds stage by stage.
 • Collection: bottles, liquids, palettes, themes, particles and decor.
-• Undo, hints and an extra tube when you are stuck.
+• Hints and an extra empty tube when you are stuck. No undo: every pour counts.
 • Dark mode, color-blind symbols and reduced motion.
 • Plays offline and is suitable for all ages.
 
@@ -109,5 +109,5 @@ A clean, elegant and relaxing take on the water sort puzzle. Start pouring and b
 **Altyazı / Subtitle (en fazla 30):** TR `Sakin su sıralama bulmacası` · EN `Calm water sort puzzle`
 
 **Anahtar kelimeler / Keywords (en fazla 100, ad ve altyazıdakileri tekrarlama):**
-- TR: `renk,sıvı,ayırma,tüp,zeka,mantık,beyin,rahatlatıcı,internetsiz,şişe,dök,sakin,oyun`
-- EN: `color,liquid,tube,brain,logic,relaxing,offline,bottle,pour,zen,calm,ball,game`
+- TR: `renk,sıvı,ayırma,tüp,zeka,mantık,beyin,rahatlatıcı,internetsiz,şişe,dök,oyun,water,sort`
+- EN: `color,liquid,tube,brain,logic,relaxing,offline,bottle,pour,zen,ball,game,match,mind,sorting`
