@@ -10,4 +10,8 @@
     <Project Path="TiltwellTests/NovaForge.Tiltwell.Tests.csproj" />
     <Project Path="TiltwellGen/NovaForge.Tiltwell.Gen.csproj" />
   </Folder>
+  <Folder Name="/HueHaven/">
+    <Project Path="HueHaven/NovaForge.HueHaven.Logic.csproj" />
+    <Project Path="HueHavenTests/NovaForge.HueHaven.Tests.csproj" />
+  </Folder>
 </Solution>

@@ -1,0 +1,23 @@
+{
+    "name": "NovaForge.HueHaven.PlayTests",
+    "rootNamespace": "NovaForge.HueHaven.PlayTests",
+    "references": [
+        "UnityEngine.TestRunner",
+        "NovaForge.Core",
+        "NovaForge.Unity",
+        "NovaForge.UI",
+        "NovaForge.HueHaven",
+        "NovaForge.HueHaven.Logic",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": ["nunit.framework.dll", "Newtonsoft.Json.dll"],
+    "autoReferenced": false,
+    "defineConstraints": ["UNITY_INCLUDE_TESTS"],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,14 @@
+{
+    "name": "NovaForge.HueHaven.Logic",
+    "rootNamespace": "NovaForge.HueHaven",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

@@ -1,0 +1,13 @@
+{
+  "name": "com.novaforge.huehaven",
+  "version": "0.1.0",
+  "displayName": "Hue Haven / Renk Bahçesi",
+  "description": "Premium water-sort puzzle built on NovaForge Core: sort coloured liquids, restore six worlds, collect styles.",
+  "unity": "6000.0",
+  "author": { "name": "NovaForge" },
+  "dependencies": {
+    "com.novaforge.core": "0.1.0",
+    "com.unity.nuget.newtonsoft-json": "3.2.2",
+    "com.unity.ugui": "2.0.0"
+  }
+}
