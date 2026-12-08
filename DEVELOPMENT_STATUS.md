@@ -32,10 +32,11 @@ Kural: burada "tamam" yazan her şey çalıştırılarak doğrulandı. Doğrulan
 - Düzeltme: boş ya da yarı dolu tüpe dökerken yükselen sıvı bir an siyah görünüyordu (hedefin renkleri dökümden önce atanmıyordu).
 - Gizlilik politikası yayında: https://umutsonmez.github.io/NovaForge/huehaven/privacy.html (kaynak `docs/store/huehaven/privacy.html`, `gh-pages` dalı). Ayarlar'da gizlilik ve destek (tiltwell.support@gmail.com) bağlantıları.
 - Hedef kitle çocuklar dahil herkes (Google Play Families): `HueApp.ChildDirected`. Tüm reklam istekleri çocuğa yönelik işaretli (TFCD, en fazla G derecelendirme), UMP'de onay yaşı altı, kişiselleştirilmiş reklam yok, iOS'ta takip izni istenmez.
+- AdMob gerçek kimlikleri girildi (2026-12-08): Android uygulama `~1411835657`, iOS uygulama `~8181645176`, her platformda ödüllü + geçiş birimi. `HueReleaseBuild.VerifyAds` ile doğrulandı. Geliştirme build'leri yine test reklamı gösterir. iOS'ta takip izni açıklaması boş (ATT yok).
+- AdMob hesap ayarları (tüm oyunlar): en fazla G derecelendirme; flört, cinsellik, kumar, alkol, kilo verme, sansasyon, kozmetik prosedür, ilaç/takviye, siyaset kategorileri engelli. GDPR mesajına Hue Haven eklendi, gizlilik URL'si girildi.
 - Release betikleri: test APK, imzalı AAB, iOS Xcode projesi (gerçek reklam kimliği yoksa reddeder).
 
 ## Eksik / bekleyen (dürüst liste)
 - **Uygulama içi satın alma yok.** Core'da Unity IAP adaptörü yok; "Reklamları kaldır" satırı "Henüz yok" gösterir, sahte satın alma yok.
 - **Çift bölmeli tüp** mekaniği yapılmadı.
-- **AdMob gerçek kimlikleri** (uygulama + ödüllü + geçiş) girilmedi; `Assets/HueHaven/AdMobSettings.asset` boş, GMA ayarları test kimliğinde.
 - İpucu hedef vurgusu (kaynak seçildikten sonra) otomatik testle doğrulanmadı.

@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2af223fcd6d3a34e8ff9fbf75316ce7, type: 3}
   m_Name: AdMobSettings
   m_EditorClassIdentifier: NovaForge.Ads.AdMob::NovaForge.Ads.AdMob.AdMobSettings
-  androidRewarded: 
-  androidInterstitial: 
+  androidRewarded: ca-app-pub-6146480870351691/4764757309
+  androidInterstitial: ca-app-pub-6146480870351691/7060135190
   androidBanner: 
-  iosRewarded: 
-  iosInterstitial: 
+  iosRewarded: ca-app-pub-6146480870351691/5687343773
+  iosInterstitial: ca-app-pub-6146480870351691/9570748466
   iosBanner: 
   forceTestAdsInDevelopmentBuilds: 1
   testDeviceIds: []

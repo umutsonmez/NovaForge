@@ -133,6 +133,19 @@ namespace NovaForge.HueHaven.Editor
             if (Application.isBatchMode) EditorApplication.Exit(code);
         }
 
+        /// <summary>Batch / menu check of the release ad setup on both platforms, without building.</summary>
+        [MenuItem("NOVAFORGE/Hue Haven/Check Release Ad Ids", priority = 40)]
+        public static void VerifyAds()
+        {
+            int code = 0;
+            foreach (bool android in new[] { true, false })
+            {
+                try { CheckAds(android); Debug.Log($"[Release] {(android ? "Android" : "iOS")} ad ids OK."); }
+                catch (Exception e) { Debug.LogError("[Release] " + e.Message); code = 1; }
+            }
+            if (Application.isBatchMode) EditorApplication.Exit(code);
+        }
+
         private static void CheckAds(bool android)
         {
             var gma = AssetDatabase.LoadAssetAtPath<ScriptableObject>("Assets/GoogleMobileAds/Resources/GoogleMobileAdsSettings.asset");
@@ -146,6 +159,10 @@ namespace NovaForge.HueHaven.Editor
             if (string.IsNullOrWhiteSpace(rewarded) || string.IsNullOrWhiteSpace(inter)
                 || rewarded.StartsWith("ca-app-pub-3940256099942544", StringComparison.Ordinal) || inter.StartsWith("ca-app-pub-3940256099942544", StringComparison.Ordinal))
                 throw new InvalidOperationException($"Real {p} rewarded / interstitial ad unit ids missing in {HueSceneBuilder.AdMobSettingsPath}.");
+            // App id "ca-app-pub-<publisher>~<app>", unit ids "ca-app-pub-<publisher>/<unit>": all from the same account.
+            string publisher = appId.Split('~')[0];
+            if (!appId.Contains("~") || rewarded.Split('/')[0] != publisher || inter.Split('/')[0] != publisher || !rewarded.Contains("/") || !inter.Contains("/"))
+                throw new InvalidOperationException($"{p}: app id and ad unit ids do not match (app {appId}, rewarded {rewarded}, interstitial {inter}).");
         }
 
         private static string Env(string name)
