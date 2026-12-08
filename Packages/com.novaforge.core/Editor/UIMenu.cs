@@ -334,7 +334,7 @@ namespace NovaForge.Editor
             scroll.content = crt;
             scroll.movementType = ScrollRect.MovementType.Elastic;
 
-            var card = Card(content.transform, "ItemTemplate", new Vector2(0, 220), Color.white, 40, out var face);
+            var card = Card(content.transform, "ItemTemplate", new Vector2(0, 220), Theme.panelTop, 40, out var face);
             card.gameObject.AddComponent<LayoutElement>().preferredHeight = 220;
             var rh = face.gameObject.AddComponent<HorizontalLayoutGroup>();
             rh.padding = new RectOffset(28, 28, 24, 24);
@@ -642,10 +642,10 @@ namespace NovaForge.Editor
             return button;
         }
 
-        /// <summary>White pill with a colored icon bubble on the left; returns the value text (put CurrencyDisplay on it).</summary>
+        /// <summary>Panel-coloured pill (white in the default theme) with a colored icon bubble on the left; returns the value text (put CurrencyDisplay on it).</summary>
         public static TMP_Text Chip(Transform parent, string name, string glyph, Color top, Color bottom, float width, float height = 100)
         {
-            var card = Card(parent, name, new Vector2(width, height), WithAlpha(Color.white, 0.96f), height / 2f, out var face);
+            var card = Card(parent, name, new Vector2(width, height), WithAlpha(Theme.panelTop, 0.96f), height / 2f, out var face);
             var le = card.gameObject.AddComponent<LayoutElement>();
             le.preferredWidth = width;
             le.preferredHeight = height;

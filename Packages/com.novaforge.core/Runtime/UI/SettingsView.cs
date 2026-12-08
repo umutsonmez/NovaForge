@@ -24,6 +24,8 @@ namespace NovaForge.UI
         [SerializeField] private Toggle notifications;
         [Tooltip("Options are filled with the supported languages, labelled in their own language.")]
         [SerializeField] private TMP_Dropdown language;
+        [Tooltip("Language codes offered in the dropdown, in order. Empty = every language Core supports.")]
+        [SerializeField] private string[] languages = System.Array.Empty<string>();
         [SerializeField] private Button privacyOptions;
         [SerializeField] private Button privacyPolicy;
         [SerializeField] private Button terms;
@@ -38,6 +40,8 @@ namespace NovaForge.UI
 
         private bool _binding;
 
+        private IReadOnlyList<string> Offered => languages != null && languages.Length > 0 ? languages : Languages.Supported;
+
         protected override void Awake()
         {
             base.Awake();
@@ -51,9 +55,9 @@ namespace NovaForge.UI
             {
                 language.ClearOptions();
                 var options = new List<string>();
-                foreach (var code in Languages.Supported) options.Add(NativeNames.TryGetValue(code, out var n) ? n : code);
+                foreach (var code in Offered) options.Add(NativeNames.TryGetValue(code, out var n) ? n : code);
                 language.AddOptions(options);
-                language.onValueChanged.AddListener(i => { if (!_binding) Core.PlayerSettings.SetLanguage(Languages.Supported[i]); });
+                language.onValueChanged.AddListener(i => { if (!_binding) Core.PlayerSettings.SetLanguage(Offered[i]); });
             }
             if (privacyOptions != null) privacyOptions.onClick.AddListener(OnPrivacyOptions);
             if (privacyPolicy != null) privacyPolicy.onClick.AddListener(() => OpenConfigUrl(CoreConfig.PrivacyPolicyUrl));
@@ -75,7 +79,7 @@ namespace NovaForge.UI
                 if (notifications != null) notifications.SetIsOnWithoutNotify(s.Notifications);
                 if (language != null)
                 {
-                    int index = IndexOf(Languages.Supported, Core.Localization.Language);
+                    int index = IndexOf(Offered, Core.Localization.Language);
                     language.SetValueWithoutNotify(Mathf.Max(0, index));
                 }
             }
