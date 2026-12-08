@@ -46,6 +46,8 @@ namespace NovaForge.HueHaven.Editor
             ("android", 1080, 1920, false),
             ("ios", 1206, 2622, false),
             ("ipad", 2064, 2752, true),
+            // Google Play tablet screenshots: 9:16 keeps them eligible for large-screen featuring.
+            ("android-tablet", 1440, 2560, true),
         };
 
         private static Sprite _glow;
@@ -177,7 +179,8 @@ namespace NovaForge.HueHaven.Editor
             float maxW = size.x * (tablet ? 0.84f : 0.8f);
             float h = Mathf.Min(maxH, maxW / aspect), w = h * aspect;
             float radius = w * (tablet ? 0.035f : 0.075f);
-            var pos = new Vector2(0, -captionBottom);
+            // Centred in the space left under the caption (tall frames with a tablet capture leave room).
+            var pos = new Vector2(0, -captionBottom - (maxH - h) * 0.5f);
 
             var shadow = HueUI.Rect(root, "Shadow").gameObject.AddComponent<Image>();
             shadow.sprite = HueUI.A.softShadow;

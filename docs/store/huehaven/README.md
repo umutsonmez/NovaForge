@@ -38,51 +38,76 @@ Unity batch, grafik gerektirdiği için `-nographics` **olmadan** çalıştırı
 - App Store: yaş derecelendirmesi 4+. Kids kategorisi seçilmez; seçilirse üçüncü taraf reklam kuralları daha sıkıdır.
 
 ## Mağaza metni
+Arama için optimize edildi (2026-12-08). Türkçe'de bu tür oyunlar en çok "su sıralama" ve "renk sıralama" diye aranıyor;
+İngilizce'de "water sort", "color sort", "liquid sort". Bu kelimeler başlıkta, kısa açıklamada ve tam açıklamada doğal
+biçimde (3–5 kez) geçiyor. Google Play anahtar kelime doldurmayı, "en iyi / 1 numara" gibi ifadeleri ve başlıkta emojiyi
+yasaklıyor; metinler bunlara uymaktadır.
 
-### Türkçe
-**Uygulama adı (Play, en fazla 30):** Renk Bahçesi: Sıvı Ayırma
+### Türkçe (tr-TR, varsayılan)
+**Uygulama adı (en fazla 30):** Renk Bahçesi: Su Sıralama
 
-**App Store altyazısı (en fazla 30):** Sakin renk ayırma bulmacası
+**Kısa açıklama (en fazla 80):** Su sıralama bulmacası: renkleri tüplere dök, ayır. Sakin, internetsiz zeka oyunu
 
-**Kısa açıklama (Play, en fazla 80):** Renkli sıvıları tüplere dök, her tüpü tek renk yap. Sakin, zamansız bir bulmaca.
+**Tam açıklama:**
+```
+Renk Bahçesi, gözü ve zihni dinlendiren bir su sıralama bulmacası. Renkli sıvıları tüpler arasında dök, her tüpte tek bir renk kalana kadar ayır. Zaman baskısı yok, acele yok: yalnızca sen, renkler ve akıcı dökümler.
 
-**Uzun açıklama:**
-Renk Bahçesi, gözü ve zihni dinlendiren bir sıvı ayırma bulmacası. Tüpler arasında renkleri dök, her tüpte tek bir
-renk kalsın. Zaman baskısı yok, acele yok. Yalnızca sen, renkler ve tatmin edici dökümler.
+Kolay başlar, adım adım zorlaşır. Renk sıralama oyunlarını seviyorsan, kısa molalarda beynini çalıştıracak sakin bir zeka oyunu arıyorsan Renk Bahçesi tam sana göre.
 
-- Yolculuk modunda sınırsız, her biri çözülebilir olarak doğrulanmış bölüm.
-- Meydan Okuma ve Usta modlarında hamle sınırıyla gerçek bir sınav.
-- Yeni mekanikler: gizli renkler, kilitli tüpler, donmuş tüpler, tek renk tüpleri ve tek yönlü vanalar.
-- Her gün yeni bir bulmaca, seri ödülleri, günlük ve haftalık görevler.
-- Mevsimlik etkinlikler ve özel ödüller.
-- Bulmaca çözdükçe pigment kazan, altı dünyayı aşama aşama canlandır.
-- Koleksiyon: şişe, sıvı, palet, tema, parçacık ve dekor.
-- Takıldığında geri al, ipucu ve ek tüp.
-- Karanlık mod, renk körlüğü için renk sembolleri ve hareketi azaltma seçeneği.
-- İnternetsiz oynanır.
+NASIL OYNANIR
+• Bir tüpe dokun, sonra dökmek istediğin tüpe dokun.
+• Sıvı yalnızca boş tüpe ya da aynı rengin üstüne, yer varsa dökülür.
+• Her tüp tek renk olunca bölüm biter.
 
-**App Store anahtar kelimeleri (en fazla 100):** sıvı,ayırma,renk,tüp,bulmaca,su,sort,rahatlatıcı,zeka,mantık,beyin,sakin
+ÖZELLİKLER
+• Yolculuk modunda sınırsız bölüm. Her bölümün çözülebildiği doğrulanmıştır.
+• Meydan Okuma ve Usta modlarında hamle sınırıyla gerçek bir sınav.
+• Yeni mekanikler: gizli renkler, kilitli tüpler, donmuş tüpler, tek renk tüpleri ve tek yönlü vanalar.
+• Her gün yeni bir günlük bulmaca, seri ödülleri, günlük ve haftalık görevler.
+• Mevsimlik etkinlikler ve özel ödüller.
+• Bulmaca çözdükçe pigment kazan, altı dünyayı aşama aşama canlandır.
+• Koleksiyon: şişe, sıvı, palet, tema, parçacık ve dekor.
+• Takıldığında geri al, ipucu ve ek tüp.
+• Karanlık mod, renk körlüğü için renk sembolleri ve hareketi azaltma seçeneği.
+• İnternetsiz oynanır, her yaşa uygundur.
 
-### English
-**App name (Play, max 30):** Hue Haven: Water Sort Puzzle
+Sıvı ayırma ve su sıralama bulmacalarını sevenler için sade, şık ve rahatlatıcı bir deneyim. Hemen başla, renkleri yerine dök!
+```
 
-**App Store subtitle (max 30):** A calm colour sorting puzzle
+### English (en-US)
+**App name (max 30):** Hue Haven: Water Sort Puzzle
 
-**Short description (Play, max 80):** Pour the colours until every tube holds just one. A calm, timeless puzzle.
+**Short description (max 80):** Water sort puzzle: pour and sort colors into tubes. A calm, offline brain game.
 
 **Full description:**
-Hue Haven is a water sort puzzle made to calm your eyes and your mind. Pour colours between tubes until every tube
-holds a single colour. No timers, no rush: just you, the colours and wonderfully smooth pours.
+```
+Hue Haven is a calm water sort puzzle made to relax your eyes and your mind. Pour colorful liquids between tubes until every tube holds a single color. No timers, no rush: just you, the colors and wonderfully smooth pours.
 
-- Endless Journey levels, every one verified solvable.
-- Challenge and Master modes with move limits for a real test.
-- Fresh mechanics: hidden colours, locked tubes, frozen tubes, single-colour tubes and one-way valves.
-- A new daily puzzle with streak rewards, plus daily and weekly quests.
-- Seasonal events with exclusive rewards.
-- Earn pigment as you solve and restore six worlds stage by stage.
-- Collection: bottles, liquids, palettes, themes, particles and decor.
-- Undo, hints and an extra tube when you are stuck.
-- Dark mode, colour-blind symbols and reduced motion.
-- Plays offline.
+Easy to learn, gently challenging to master. If you love color sort and liquid sort games, or want a peaceful brain game for short breaks, Hue Haven is for you.
 
-**App Store keywords (max 100):** water,sort,color,colour,tube,puzzle,liquid,relaxing,calm,brain,logic,zen,pour
+HOW TO PLAY
+• Tap a tube, then tap the tube you want to pour into.
+• Liquid can only be poured onto the same color, or into an empty tube, when there is room.
+• Sort every tube into one color to finish the level.
+
+FEATURES
+• Endless Journey levels, every one verified solvable.
+• Challenge and Master modes with move limits for a real test.
+• Fresh mechanics: hidden colors, locked tubes, frozen tubes, single-color tubes and one-way valves.
+• A new daily puzzle with streak rewards, plus daily and weekly quests.
+• Seasonal events with exclusive rewards.
+• Earn pigment as you solve and restore six worlds stage by stage.
+• Collection: bottles, liquids, palettes, themes, particles and decor.
+• Undo, hints and an extra tube when you are stuck.
+• Dark mode, color-blind symbols and reduced motion.
+• Plays offline and is suitable for all ages.
+
+A clean, elegant and relaxing take on the water sort puzzle. Start pouring and bring the colors home!
+```
+
+### App Store
+**Altyazı / Subtitle (en fazla 30):** TR `Sakin su sıralama bulmacası` · EN `Calm water sort puzzle`
+
+**Anahtar kelimeler / Keywords (en fazla 100, ad ve altyazıdakileri tekrarlama):**
+- TR: `renk,sıvı,ayırma,tüp,zeka,mantık,beyin,rahatlatıcı,internetsiz,şişe,dök,sakin,oyun`
+- EN: `color,liquid,tube,brain,logic,relaxing,offline,bottle,pour,zen,calm,ball,game`
