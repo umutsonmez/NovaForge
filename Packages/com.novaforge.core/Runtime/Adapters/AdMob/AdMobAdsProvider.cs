@@ -128,7 +128,8 @@ namespace NovaForge.Ads.AdMob
         private Task<AdMobConsentResult> GatherConsentAsync()
         {
             var tcs = new TaskCompletionSource<AdMobConsentResult>();
-            var request = new ConsentRequestParameters();
+            // Child-directed apps: UMP shows no consent form and the SDK treats the user as under the age of consent.
+            var request = new ConsentRequestParameters { TagForUnderAgeOfConsent = _privacy.IsChildDirected };
             if (!_isRelease && _settings != null && (_settings.debugForceEeaConsent || _settings.testDeviceIds.Length > 0))
             {
                 request.ConsentDebugSettings = new ConsentDebugSettings
@@ -163,6 +164,9 @@ namespace NovaForge.Ads.AdMob
             {
                 AgeRestrictedTreatment = _privacy.IsChildDirected ? AgeRestrictedTreatment.Child : AgeRestrictedTreatment.Unspecified,
             };
+            // Google Play Families policy: child-directed apps only get ads rated for general audiences (no personalisation:
+            // AgeRestrictedTreatment.Child already sets TFCD).
+            if (_privacy.IsChildDirected) config.MaxAdContentRating = MaxAdContentRating.G;
             if (!_isRelease && _settings != null && _settings.testDeviceIds.Length > 0)
                 config.TestDeviceIds = new List<string>(_settings.testDeviceIds);
             MobileAds.SetRequestConfiguration(config);

@@ -80,7 +80,7 @@ Kaynak: https://developers.google.com/admob/unity/test-ads
 - [x] AdMob → Privacy & messaging: GDPR mesajı (UMP) oluşturuldu ve yayında
 - [x] iOS: AdMob uygulaması ve reklam birimleri, IDFA mesajı, `NSUserTrackingUsageDescription`, SKAdNetwork ID'leri (eklenti yazıyor) — Tiltwell iOS: 2026-11-30
 - [ ] Google Play Data safety formu ve App Store Privacy Nutrition Label reklam SDK'sına göre dolduruldu
-- [ ] Çocuklara yönelik ise: Families politikası, `AgeRestrictedTreatment.Child`, `MaxAdContentRating.G`
+- [x] Çocuklara yönelik ise: Families politikası, `AgeRestrictedTreatment.Child`, `MaxAdContentRating.G`, UMP `TagForUnderAgeOfConsent`. Adaptör `ConsentService.SetChildDirected(true)` ile hepsini uygular (Hue Haven: `HueApp.ChildDirected`, 2026-12-08)
 - [ ] Gerçek cihazda test reklamlarıyla tüm yerleşimler denendi
 
 ## Kullanım (oyun kodu)
