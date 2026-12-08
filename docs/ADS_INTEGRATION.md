@@ -78,7 +78,7 @@ Kaynak: https://developers.google.com/admob/unity/test-ads
 - [x] AdMob hesabı, uygulama kaydı, ad unit'ler (Tiltwell Android: 2026-11-24)
 - [x] `app-ads.txt` geliştirici web sitesinde yayında (https://umutsonmez.github.io/app-ads.txt; Play'de web sitesi bu alan adı olmalı)
 - [x] AdMob → Privacy & messaging: GDPR mesajı (UMP) oluşturuldu ve yayında
-- [ ] iOS: `NSUserTrackingUsageDescription`, ATT istemi, SKAdNetwork ID'leri (AdMob dokümanındaki liste)
+- [x] iOS: AdMob uygulaması ve reklam birimleri, IDFA mesajı, `NSUserTrackingUsageDescription`, SKAdNetwork ID'leri (eklenti yazıyor) — Tiltwell iOS: 2026-11-30
 - [ ] Google Play Data safety formu ve App Store Privacy Nutrition Label reklam SDK'sına göre dolduruldu
 - [ ] Çocuklara yönelik ise: Families politikası, `AgeRestrictedTreatment.Child`, `MaxAdContentRating.G`
 - [ ] Gerçek cihazda test reklamlarıyla tüm yerleşimler denendi

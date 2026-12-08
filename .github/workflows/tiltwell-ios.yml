@@ -1,0 +1,113 @@
+# Tiltwell iOS: Unity -> Xcode project -> signed archive -> App Store Connect (TestFlight).
+# Runs only by hand (Actions tab > "Tiltwell iOS" > Run workflow). Setup: docs/RELEASE_IOS.md.
+#
+# Repository secrets:
+#   UNITY_EMAIL, UNITY_PASSWORD      Unity account (Personal license is activated for the run and returned after)
+#   APPLE_TEAM_ID                    10-character team id (developer.apple.com > Membership)
+#   ASC_KEY_ID, ASC_ISSUER_ID        App Store Connect API key (Users and Access > Integrations, role Admin)
+#   ASC_KEY_P8                       full text of the downloaded AuthKey_XXXX.p8 file
+name: Tiltwell iOS
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version shown in the store (CFBundleShortVersionString)"
+        required: true
+        default: "1.0"
+
+concurrency:
+  group: tiltwell-ios
+  cancel-in-progress: false
+
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 120
+    env:
+      PROJECT: Projects/Sandbox
+      XCODE_DIR: Projects/Sandbox/Builds/iOS
+      NF_APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      NF_VERSION_NAME: ${{ inputs.version }}
+      NF_IOS_BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - uses: actions/cache@v4
+        with:
+          path: ${{ env.PROJECT }}/Library
+          key: library-ios-${{ hashFiles('Projects/Sandbox/Packages/packages-lock.json') }}
+          restore-keys: library-ios-
+
+      - uses: buildalon/unity-setup@v2
+        with:
+          unity-version: 6000.3.29f1
+          build-targets: iOS
+
+      - uses: buildalon/activate-unity-license@v2
+        with:
+          license: Personal
+          username: ${{ secrets.UNITY_EMAIL }}
+          password: ${{ secrets.UNITY_PASSWORD }}
+
+      - name: Unity build (Xcode project)
+        run: |
+          "$UNITY_EDITOR_PATH" -batchmode -quit -nographics -projectPath "$PROJECT" -buildTarget iOS \
+            -executeMethod NovaForge.Tiltwell.Editor.TiltwellReleaseBuild.BuildIos -logFile -
+
+      # Google Mobile Ads and UMP come in as Swift packages (added by EDM). CocoaPods only runs if a pod is ever added.
+      - name: Xcode container
+        working-directory: ${{ env.XCODE_DIR }}
+        run: |
+          if grep -q "^ *pod " Podfile 2>/dev/null; then pod install --repo-update; fi
+          if [ -d Unity-iPhone.xcworkspace ]; then echo "XC_CONTAINER=-workspace Unity-iPhone.xcworkspace" >> "$GITHUB_ENV"
+          else echo "XC_CONTAINER=-project Unity-iPhone.xcodeproj" >> "$GITHUB_ENV"; fi
+
+      - name: App Store Connect API key
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/asc"
+          printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/asc/AuthKey_$ASC_KEY_ID.p8"
+
+      - name: Archive
+        working-directory: ${{ env.XCODE_DIR }}
+        run: |
+          xcodebuild archive \
+            $XC_CONTAINER -scheme Unity-iPhone -configuration Release \
+            -destination generic/platform=iOS -archivePath "$RUNNER_TEMP/Tiltwell.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey_${{ secrets.ASC_KEY_ID }}.p8" \
+            -authenticationKeyID "${{ secrets.ASC_KEY_ID }}" \
+            -authenticationKeyIssuerID "${{ secrets.ASC_ISSUER_ID }}" \
+            DEVELOPMENT_TEAM="$NF_APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic
+
+      - name: Upload to App Store Connect
+        run: |
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$NF_APPLE_TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+          </dict></plist>
+          EOF
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/Tiltwell.xcarchive" -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey_${{ secrets.ASC_KEY_ID }}.p8" \
+            -authenticationKeyID "${{ secrets.ASC_KEY_ID }}" \
+            -authenticationKeyIssuerID "${{ secrets.ASC_ISSUER_ID }}"
+
+      - name: Clean up key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/asc"

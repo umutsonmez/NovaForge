@@ -84,6 +84,70 @@ namespace NovaForge.Tiltwell.Editor
             }
         }
 
+        public const string IosOutputDir = "Builds/iOS";
+
+        /// <summary>
+        /// Xcode project for the App Store (signed and uploaded later on a Mac or the CI macOS runner).
+        /// <list type="bullet">
+        /// <item>NF_APPLE_TEAM_ID: Apple Developer team id (10 characters); enables automatic signing.</item>
+        /// <item>NF_IOS_BUILD_NUMBER (optional): CFBundleVersion; otherwise the current one + 1.</item>
+        /// <item>NF_VERSION_NAME (optional): CFBundleShortVersionString, e.g. 1.0.1.</item>
+        /// </list>
+        /// Fails fast while the AdMob iOS app id or ad unit ids are still missing, so a build without revenue never ships.
+        /// Batch: <c>-buildTarget iOS -executeMethod NovaForge.Tiltwell.Editor.TiltwellReleaseBuild.BuildIos</c>.
+        /// </summary>
+        [MenuItem("NOVAFORGE/Tiltwell/Build Release Xcode Project (iOS)")]
+        public static void BuildIos()
+        {
+            int code = 1;
+            try { code = RunIos() ? 0 : 1; }
+            catch (Exception e) { Debug.LogError("[Release] " + e.Message); }
+            if (Application.isBatchMode) EditorApplication.Exit(code);
+        }
+
+        private static bool RunIos()
+        {
+            CheckIosAds();
+            PlayerSettings.SetScriptingBackend(NamedBuildTarget.iOS, ScriptingImplementation.IL2CPP);
+            PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneOnly;
+            PlayerSettings.iOS.targetOSVersionString = "15.0";
+            if (Env("NF_APPLE_TEAM_ID") is string team)
+            {
+                PlayerSettings.iOS.appleDeveloperTeamID = team;
+                PlayerSettings.iOS.appleEnableAutomaticSigning = true;
+            }
+            if (Env("NF_VERSION_NAME") is string vn) PlayerSettings.bundleVersion = vn;
+            int build = int.TryParse(Env("NF_IOS_BUILD_NUMBER"), out var bn) ? bn
+                : (int.TryParse(PlayerSettings.iOS.buildNumber, out var cur) ? cur : 0) + 1;
+            PlayerSettings.iOS.buildNumber = build.ToString();
+
+            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            {
+                scenes = new[] { "Assets/Tiltwell/Tiltwell.unity" },
+                locationPathName = IosOutputDir,
+                target = BuildTarget.iOS,
+                options = BuildOptions.None,
+            });
+            bool ok = report.summary.result == BuildResult.Succeeded;
+            Debug.Log($"[Release] iOS result={report.summary.result} path={IosOutputDir} version={PlayerSettings.bundleVersion} build={build}");
+            AssetDatabase.SaveAssets();
+            return ok;
+        }
+
+        private static void CheckIosAds()
+        {
+            var gma = AssetDatabase.LoadAssetAtPath<ScriptableObject>("Assets/GoogleMobileAds/Resources/GoogleMobileAdsSettings.asset");
+            string appId = gma == null ? null : new SerializedObject(gma).FindProperty("adMobIOSAppId")?.stringValue;
+            if (string.IsNullOrWhiteSpace(appId) || appId.StartsWith("ca-app-pub-3940256099942544", StringComparison.Ordinal))
+                throw new InvalidOperationException("AdMob iOS App ID missing: Assets > Google Mobile Ads > Settings (see docs/RELEASE_IOS.md).");
+
+            var units = AssetDatabase.LoadAssetAtPath<ScriptableObject>("Assets/Tiltwell/AdMobSettings.asset");
+            var so = units == null ? null : new SerializedObject(units);
+            if (so == null || string.IsNullOrWhiteSpace(so.FindProperty("iosRewarded")?.stringValue)
+                || string.IsNullOrWhiteSpace(so.FindProperty("iosInterstitial")?.stringValue))
+                throw new InvalidOperationException("iOS ad unit ids missing in Assets/Tiltwell/AdMobSettings.asset (iosRewarded, iosInterstitial).");
+        }
+
         private static string Env(string name)
         {
             var v = Environment.GetEnvironmentVariable(name);

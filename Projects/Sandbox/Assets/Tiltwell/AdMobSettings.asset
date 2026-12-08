@@ -15,8 +15,8 @@ MonoBehaviour:
   androidRewarded: ca-app-pub-6146480870351691/7909414521
   androidInterstitial: ca-app-pub-6146480870351691/1399846497
   androidBanner: 
-  iosRewarded: 
-  iosInterstitial: 
+  iosRewarded: ca-app-pub-6146480870351691/2607987937
+  iosInterstitial: ca-app-pub-6146480870351691/1440703931
   iosBanner: 
   forceTestAdsInDevelopmentBuilds: 1
   testDeviceIds: []
