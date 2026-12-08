@@ -76,6 +76,9 @@ namespace NovaForge.HueHaven.Editor
             PlayerSettings.Android.keyaliasPass = keyPass;
             bool bundle = EditorUserBuildSettings.buildAppBundle;
             EditorUserBuildSettings.buildAppBundle = true;
+            // Native debug symbols (…symbols.zip next to the .aab): upload with the release so Play's crash and ANR
+            // reports are readable.
+            EditorUserBuildSettings.androidCreateSymbols = AndroidCreateSymbols.Public;
             try
             {
                 Directory.CreateDirectory(OutputDir + "/Release");
