@@ -156,6 +156,35 @@ namespace NovaForge.HueHaven.PlayTests
         }
 
         [UnityTest]
+        public IEnumerator Gameplay_HasNoUndoOrRestart_StuckPopupAddsTube()
+        {
+            var app = HueApp.Instance;
+            var nav = UIManager.Instance.Navigation;
+            app.Play(GameMode.Relax, 3);
+            yield return WaitUntil(() => GameplayView.Current != null && GameplayView.Current.Game != null && !nav.IsBusy, "level loaded");
+            var view = GameplayView.Current;
+            while (nav.OpenPopupCount > 0) { yield return nav.HandleBackAsync(); yield return WaitUntil(() => !nav.IsBusy, "popup closed"); }
+            Transform tools = null;
+            foreach (var tr in view.GetComponentsInChildren<Transform>(true)) if (tr.name == "Tools") tools = tr;
+            Assert.IsNotNull(tools);
+            Assert.AreEqual(2, tools.childCount, "only hint and tube tools");
+
+            int tubes = view.Game.TubeCount;
+            long owned = app.Balance(HueIds.Tube);
+            NovaForge.Unity.NovaForgeApp.Core.Economy.Apply(new EconomyTransaction("test_tube", "test").Credit(HueIds.Tube, 1));
+            nav.ShowPopupAsync(HueViews.Stuck, new StuckArgs { Game = view, NoMoves = true }, dismissible: false);
+            yield return WaitUntil(() => nav.IsPopupOpen(HueViews.Stuck) && !nav.IsBusy, "stuck popup");
+            var t = view.AddTubeAsync();
+            yield return WaitUntil(() => t.IsCompleted, "add tube");
+            Assert.IsTrue(t.Result);
+            Assert.AreEqual(tubes + 1, view.Game.TubeCount);
+            Assert.AreEqual(owned, app.Balance(HueIds.Tube), "owned tube spent");
+            yield return nav.HandleBackAsync();
+            yield return WaitUntil(() => !nav.IsPopupOpen(HueViews.Stuck) && !nav.IsBusy, "back restarts");
+            Assert.AreEqual(tubes, view.Game.TubeCount, "back on a no-moves popup starts the level over");
+        }
+
+        [UnityTest]
         public IEnumerator EveryScreenAndPopup_Opens()
         {
             var nav = UIManager.Instance.Navigation;

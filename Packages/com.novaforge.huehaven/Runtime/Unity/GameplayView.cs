@@ -10,8 +10,8 @@ using UnityEngine.UI;
 namespace NovaForge.HueHaven.Unity
 {
     /// <summary>
-    /// The puzzle screen. Top: pause, level and progress, settings. Centre: the tubes. Bottom: undo, restart, hint and
-    /// extra tube. Args: <see cref="PlayArgs"/>.
+    /// The puzzle screen. Top: pause, level and progress, settings. Centre: the tubes. Bottom: hint and extra tube
+    /// (no undo or restart: a stuck board opens <see cref="StuckView"/>). Args: <see cref="PlayArgs"/>.
     /// </summary>
     public sealed class GameplayView : HueView
     {
@@ -22,7 +22,7 @@ namespace NovaForge.HueHaven.Unity
         private BoardView _board;
         private TMP_Text _title, _sub, _hintCount, _tubeCount, _coach;
         private Image _progress;
-        private Button _undo, _restart, _hint, _tube;
+        private Button _hint, _tube;
         private float _seconds;
         private bool _finished, _loading;
         private int _loadToken;
@@ -76,9 +76,7 @@ namespace NovaForge.HueHaven.Unity
 
             // ---- bottom tools
             var tools = HueUI.Band(HueUI.Rect(root, "Tools"), 0f, 40f, 230f, 60f);
-            HueUI.Row(tools, 0, 0, TextAnchor.MiddleCenter, true);
-            _undo = Tool(tools, HueIcons.Undo, L(HueStrings.Undo), OnUndo, out _);
-            _restart = Tool(tools, HueIcons.Restart, L(HueStrings.Restart), OnRestart, out _);
+            HueUI.Row(tools, 180, 0, TextAnchor.MiddleCenter, false);
             _hint = Tool(tools, HueIcons.Hint, L(HueStrings.Hint), () => OnHint().Forget(), out _hintCount);
             _tube = Tool(tools, HueIcons.Add, L(HueStrings.AddTube), () => OnAddTube().Forget(), out _tubeCount);
 
@@ -108,7 +106,9 @@ namespace NovaForge.HueHaven.Unity
         private Button Tool(Transform parent, string glyph, string label, Action onClick, out TMP_Text badge)
         {
             var col = HueUI.Rect(parent, "Tool");
-            HueUI.Column(col, 10, 0, 0, 0, TextAnchor.MiddleCenter);
+            // Fixed-size round buttons, centred: the label must not stretch the column across the bar.
+            HueUI.Column(col, 10, 0, 0, 0, TextAnchor.MiddleCenter).childForceExpandWidth = false;
+            HueUI.Size(col, 220, -1, 0);
             var holder = HueUI.Rect(col, "Holder");
             HueUI.Size(holder, 132, 132);
             var b = HueUI.IconButton(holder, glyph, onClick, 132f);
@@ -158,10 +158,6 @@ namespace NovaForge.HueHaven.Unity
         {
             if (_game == null || _finished || !IsVisible) return;
             if (Navigation != null && Navigation.OpenPopupCount == 0) _seconds += Time.unscaledDeltaTime;
-#if HUE_INPUT_SYSTEM && ENABLE_INPUT_SYSTEM
-            var k = UnityEngine.InputSystem.Keyboard.current;
-            if (k != null && k.zKey.wasPressedThisFrame) OnUndo();
-#endif
         }
 
         private void RefreshHud()
@@ -178,11 +174,7 @@ namespace NovaForge.HueHaven.Unity
                 fill.gameObject.SetActive(p > 0.001f);
                 fill.anchorMax = new Vector2(Mathf.Clamp01(p), 1);
             }
-            _undo.interactable = !_finished && _game.CanUndo;
-            _restart.interactable = !_finished && _game.Moves > 0;
             _tube.interactable = !_finished && _game.CanAddTube;
-            SetAlpha(_undo, _undo.interactable);
-            SetAlpha(_restart, _restart.interactable);
             SetAlpha(_tube, _tube.interactable);
             if (_hintCount != null) _hintCount.text = Count(App.Balance(HueIds.Hint));
             if (_tubeCount != null) _tubeCount.text = Count(App.Balance(HueIds.Tube));
@@ -206,7 +198,37 @@ namespace NovaForge.HueHaven.Unity
             Coach();
             if (_game.Status == HueStatus.Won) FinishWin().Forget();
             else if (_game.Status == HueStatus.OutOfMoves) FinishOutOfMoves().Forget();
-            else if (!_game.HasMove) HueToast.Show(L(HueStrings.NoMoves));
+            else if (!_game.HasMove) ShowStuck(noMoves: true).Forget();
+            else ProbeDeadEnd().Forget();
+        }
+
+        /// <summary>Solver budget for the background dead-end check after each pour.</summary>
+        public const int DeadEndNodeLimit = 200_000;
+
+        /// <summary>
+        /// Pours cannot be undone, so after each pour a worker thread checks the position can still be won; if not,
+        /// the stuck popup offers an empty tube or a fresh start.
+        /// </summary>
+        private async Task ProbeDeadEnd()
+        {
+            var game = _game;
+            int moves = game.Moves, tubes = game.TubeCount;
+            var probe = game.SolvableProbe(DeadEndNodeLimit);
+            bool solvable = await Task.Run(probe);
+            if (solvable || this == null || _game != game || game.Moves != moves || game.TubeCount != tubes) return;
+            await ShowStuck(noMoves: false);
+        }
+
+        private async Task ShowStuck(bool noMoves)
+        {
+            var game = _game;
+            int token = _loadToken, moves = game.Moves;
+            while (this != null && _board.IsAnimating) await Task.Yield();
+            if (this == null || token != _loadToken || _game != game || game.Moves != moves) return;
+            if (_finished || game.Status != HueStatus.Playing) return;
+            if (Navigation.IsPopupOpen(HueViews.Stuck)) return;
+            AudioService.Instance?.PlaySfx(SoundIds.Lose);
+            await Navigation.ShowPopupAsync(HueViews.Stuck, new StuckArgs { Game = this, NoMoves = noMoves }, dismissible: false);
         }
 
         private async Task FinishWin()
@@ -250,22 +272,6 @@ namespace NovaForge.HueHaven.Unity
             Coach();
         }
 
-        private void OnUndo()
-        {
-            if (_game == null || _finished || _board.IsAnimating) return;
-            if (!_game.Undo()) return;
-            _board.Sync();
-            RefreshHud();
-            Coach();
-        }
-
-        private async void OnRestart()
-        {
-            if (_game == null || _finished || _board.IsAnimating || _game.Moves == 0) return;
-            if (!await HueConfirm.AskAsync(L(HueStrings.Restart), L(HueStrings.RestartConfirm))) return;
-            if (this != null) Restart();
-        }
-
         private async Task OnHint()
         {
             if (_game == null || _finished || _board.IsAnimating) return;
@@ -274,7 +280,7 @@ namespace NovaForge.HueHaven.Unity
             if (this == null || _game != level) return;
             if (!move.HasValue)
             {
-                HueToast.Show(L(HueStrings.NoHintFound));
+                ShowStuck(noMoves: !_game.HasMove).Forget();
                 return;
             }
             if (!await App.UseHelperAsync(HueIds.Hint, HueApp.HintPlacement)) return;
@@ -284,20 +290,24 @@ namespace NovaForge.HueHaven.Unity
             RefreshHud();
         }
 
-        private async Task OnAddTube()
+        private async Task OnAddTube() => await AddTubeAsync();
+
+        /// <summary>Adds an empty tube, paid with one of the player's tubes or a rewarded video. Also used by <see cref="StuckView"/>.</summary>
+        public async Task<bool> AddTubeAsync()
         {
-            if (_game == null || _finished || _board.IsAnimating) return;
+            if (_game == null || _finished || _board.IsAnimating) return false;
             if (!_game.CanAddTube)
             {
                 HueToast.Show(L(HueStrings.TubeLimit));
-                return;
+                return false;
             }
             var game = _game;
-            if (!await App.UseHelperAsync(HueIds.Tube, HueApp.ExtraTubePlacement)) return;
-            if (this == null || _game != game) return;
+            if (!await App.UseHelperAsync(HueIds.Tube, HueApp.ExtraTubePlacement)) return false;
+            if (this == null || _game != game) return false;
             _game.AddTube();
             _board.Build(_game, App.Look);
             RefreshHud();
+            return true;
         }
 
         private void OpenPause() => Navigation.ShowPopupAsync(HueViews.Pause, this).Forget();

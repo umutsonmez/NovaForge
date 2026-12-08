@@ -158,6 +158,7 @@ namespace NovaForge.HueHaven.Editor
             Popup<PauseView>("Pause", HueViews.Pause);
             Popup<VictoryView>("Victory", HueViews.Victory);
             Popup<GameOverView>("GameOver", HueViews.GameOver);
+            Popup<StuckView>("Stuck", HueViews.Stuck);
             Popup<HueSettingsView>("Settings", HueViews.Settings);
             Popup<LanguageView>("Language", HueViews.Language);
             Popup<HueConfirm>("Confirm", HueViews.Confirm);

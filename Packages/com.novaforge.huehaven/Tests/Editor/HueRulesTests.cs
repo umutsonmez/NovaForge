@@ -45,6 +45,18 @@ namespace NovaForge.HueHaven.Tests
         }
 
         [Test]
+        public void SolvableProbe_FindsDeadEndAndExtraTubeWayOut()
+        {
+            var g = new HueGame(Level(2, T(0, 1), T(1, 0)));
+            Assert.IsFalse(g.HasMove);
+            Assert.IsFalse(g.SolvableProbe(10_000)(), "full tubes with mixed colours: stuck");
+            Assert.IsTrue(g.AddTube());
+            var probe = g.SolvableProbe(10_000);
+            Assert.IsTrue(g.Pour(0, 2, out _), "probe copied the position");
+            Assert.IsTrue(probe(), "an empty tube solves it");
+        }
+
+        [Test]
         public void UndoRestoresStateAndMoves()
         {
             var g = new HueGame(Level(4, T(0, 1), T(1), T()));

@@ -22,11 +22,6 @@ namespace NovaForge.HueHaven.Unity
             }
             Spacer(card, 10);
             HueUI.Size(HueUI.Primary(card, L(HueStrings.Resume), Close, HueIcons.Play), -1, 148);
-            HueUI.Size(HueUI.Secondary(card, L(HueStrings.Restart), () =>
-            {
-                Close();
-                game?.Restart();
-            }, HueIcons.Restart), -1, 132);
             HueUI.Size(HueUI.Secondary(card, L(HueStrings.Settings), () => Navigation.ShowPopupAsync(HueViews.Settings).Forget(), HueIcons.Settings), -1, 132);
             HueUI.Size(HueUI.Secondary(card, L(HueStrings.Home), () =>
             {

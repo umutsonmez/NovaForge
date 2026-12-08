@@ -65,6 +65,13 @@ namespace NovaForge.HueHaven
         public const string ExtraMoves = "hue.extra_moves";
         public const string NoMoves = "hue.no_moves";
         public const string NoHintFound = "hue.no_hint";
+        public const string Stuck = "hue.stuck";
+        public const string StuckText = "hue.stuck_text";
+        public const string DeadEndText = "hue.dead_end_text";
+        public const string StuckLastTube = "hue.stuck_last_tube";
+        public const string WatchAdTube = "hue.watch_ad_tube";
+        public const string UseTube = "hue.use_tube";
+        public const string KeepTrying = "hue.keep_trying";
         public const string NoHints = "hue.no_hints";
         public const string TubeLimit = "hue.tube_limit";
         public const string BuyHints = "hue.buy_hints";
@@ -253,8 +260,15 @@ namespace NovaForge.HueHaven
             (GameOverText, "So close. Try again or take a few extra moves.", "Çok yaklaştın. Tekrar dene ya da birkaç ek hamle al."),
             (TryAgain, "Try again", "Tekrar dene"),
             (ExtraMoves, "+{0} moves", "+{0} hamle"),
-            (NoMoves, "No moves left. Undo, add a tube or restart.", "Hamle kalmadı. Geri al, tüp ekle ya da baştan başla."),
-            (NoHintFound, "No way forward from here. Try undo or an extra tube.", "Buradan çıkış yok. Geri al ya da ek tüp dene."),
+            (NoMoves, "No moves left. Add a tube or start over.", "Hamle kalmadı. Tüp ekle ya da baştan başla."),
+            (NoHintFound, "No way forward from here. Add a tube or start over.", "Buradan çıkış yok. Tüp ekle ya da baştan başla."),
+            (Stuck, "Stuck", "Takıldın"),
+            (StuckText, "No moves left. Add an empty tube to keep going, or start the level over.", "Hamle kalmadı. Devam etmek için boş tüp ekle ya da bölüme baştan başla."),
+            (DeadEndText, "This board can no longer be solved. Add an empty tube, or start the level over.", "Bu dizilim artık çözülemiyor. Boş tüp ekle ya da bölüme baştan başla."),
+            (StuckLastTube, "You have used both extra tubes. Start the level over.", "İki ek tüpü de kullandın. Bölüme baştan başla."),
+            (WatchAdTube, "Watch ad: +1 tube", "Reklam izle: +1 tüp"),
+            (UseTube, "Use a tube ({0} left)", "Tüp kullan ({0} kaldı)"),
+            (KeepTrying, "Keep trying", "Denemeye devam et"),
             (NoHints, "No hints left.", "İpucun kalmadı."),
             (TubeLimit, "Two extra tubes per level.", "Bölüm başına en fazla iki ek tüp."),
             (BuyHints, "Get 3 hints", "3 ipucu al"),
@@ -268,7 +282,7 @@ namespace NovaForge.HueHaven
             (TutBasic1, "Tap a tube to pick it up.", "Almak için bir tüpe dokun."),
             (TutBasic2, "Tap another tube to pour. Colour must match the top, or the tube must be empty.", "Dökmek için başka bir tüpe dokun. Üstteki renk aynı olmalı ya da tüp boş olmalı."),
             (TutToolsTitle, "Your tools", "Araçların"),
-            (TutTools, "Undo a pour, restart, ask for a hint or add an empty tube when you are stuck.", "Takıldığında dökmeyi geri al, baştan başla, ipucu iste ya da boş tüp ekle."),
+            (TutTools, "Pours can't be taken back, so plan ahead. Stuck? Ask for a hint or add an empty tube.", "Dökülen geri alınmaz, önceden düşün. Takılırsan ipucu iste ya da boş tüp ekle."),
             (TutHiddenTitle, "Hidden colours", "Gizli renkler"),
             (TutHidden, "Shaded layers hide their colour. Pour from above to reveal them.", "Gölgeli katmanların rengi gizli. Üstünden dökerek ortaya çıkar."),
             (TutLockedTitle, "Locked tube", "Kilitli tüp"),

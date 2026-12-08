@@ -170,8 +170,20 @@ namespace NovaForge.HueHaven
 
         public void CountAssist() => Assists++;
 
-        /// <summary>Next useful move from here (null = dead end: undo or add a tube).</summary>
+        /// <summary>Next useful move from here (null = dead end: add a tube or start over).</summary>
         public (int from, int to)? Hint() => Status == HueStatus.Playing ? HueSolver.Hint(Board, State) : null;
+
+        /// <summary>
+        /// Thread-safe solvability probe: copies the position on the calling thread and returns a function that can
+        /// run on a worker thread while play continues. The function returns false only when the solver searched
+        /// <paramref name="nodeLimit"/> positions without reaching a win.
+        /// </summary>
+        public Func<bool> SolvableProbe(int nodeLimit)
+        {
+            var board = Board;
+            var state = State.Clone();
+            return () => HueRules.IsWon(state) || HueSolver.Hint(board, state, nodeLimit).HasValue;
+        }
 
         /// <summary>1-3 stars: fewer moves and no help is better.</summary>
         public int Stars()

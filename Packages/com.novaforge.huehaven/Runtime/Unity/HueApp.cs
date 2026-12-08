@@ -46,7 +46,7 @@ namespace NovaForge.HueHaven.Unity
         public const string Splash = "splash", Main = ViewIds.MainMenu, Gameplay = ViewIds.Gameplay, Levels = "level_select",
             WorldMap = "world_map", World = "world", Modes = "modes", Daily = "daily", Collection = "collection",
             Rewards = "rewards", Achievements = "achievements", Settings = ViewIds.Settings, Language = "language",
-            Pause = ViewIds.Pause, Victory = "victory", GameOver = "game_over", Shop = ViewIds.Shop, Stats = "statistics",
+            Pause = ViewIds.Pause, Victory = "victory", GameOver = "game_over", Stuck = "stuck", Shop = ViewIds.Shop, Stats = "statistics",
             Confirm = "hue_confirm", Tutorial = "tutorial";
     }
 
