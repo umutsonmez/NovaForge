@@ -266,45 +266,49 @@ namespace NovaForge.Tiltwell.Tests
         }
 
         [Test]
-        public void Undo_And_Restart_RestoreState()
-        {
-            var s = new PuzzleSession(Level(2, "#####", "#.y##", "#Y..#", "#...#", "#####"));
-            s.Tilt(Tilt.Down);
-            s.Tilt(Tilt.Right);
-            Assert.IsTrue(s.Undo());
-            Assert.AreEqual(1, s.Moves);
-            s.Restart();
-            Assert.AreSame(s.Start, s.State);
-            Assert.AreEqual(0, s.Moves);
-            Assert.IsFalse(s.Undo());
-        }
-
-        [Test]
-        public void Stuck_WhenNeededDropletFallsInHole_UndoRecovers()
+        public void Stuck_WhenNeededDropletFallsInHole_IsLost_RewindGoesToStart()
         {
             var s = new PuzzleSession(Level(2, "#####", "#Rx.#", "#..r#", "#####"));
             s.Tilt(Tilt.Right);
             Assert.AreEqual(PuzzleStatus.Stuck, s.Status);
+            Assert.IsTrue(s.IsLost);
+            Assert.IsNull(s.Tilt(Tilt.Down), "no input after losing");
             Assert.IsNull(s.Hint());
-            Assert.IsTrue(s.Undo());
+            Assert.AreEqual(0, s.FindRewindPoint());
+            s.RewindTo(0);
+            Assert.AreSame(s.Start, s.State);
+            Assert.AreEqual(0, s.Moves);
             Assert.AreEqual(PuzzleStatus.Playing, s.Status);
             Assert.IsNotNull(s.Hint());
         }
 
         [Test]
-        public void OutOfMoves_ExtraMovesExtendLimit_StarsStillCountAllMoves()
+        public void OutOfMoves_RewindGoesToLatestStateThatCanStillFinish()
         {
-            // Par 1 → limit 6. Bounce up/down without solving.
+            // Par 1 → limit 6. Bounce up/down without solving; after 5 moves one Right would still have solved it.
             var s = new PuzzleSession(Level(1, "######", "#R...#", "#....#", "#...r#", "######"));
             for (int i = 0; i < 6; i++) s.Tilt(i % 2 == 0 ? Tilt.Down : Tilt.Up);
             Assert.AreEqual(PuzzleStatus.OutOfMoves, s.Status);
             Assert.IsNull(s.Tilt(Tilt.Right));
-            s.AddMoves(3);
+            int point = s.FindRewindPoint();
+            Assert.AreEqual(5, point);
+            s.RewindTo(point);
+            Assert.AreEqual(5, s.Moves);
             Assert.AreEqual(PuzzleStatus.Playing, s.Status);
-            s.Tilt(Tilt.Down);
             s.Tilt(Tilt.Right);
             Assert.AreEqual(PuzzleStatus.Solved, s.Status);
-            Assert.AreEqual(1, s.Stars, "8 moves on par 1");
+            Assert.AreEqual(1, s.Stars, "6 moves on par 1");
+        }
+
+        [Test]
+        public void Hint_ProvingNoSolution_MakesTheAttemptLost()
+        {
+            // The drop is walled in: the cheap color check passes, only the search can tell.
+            var s = new PuzzleSession(Level(1, "#####", "#R#r#", "#####"));
+            Assert.AreEqual(PuzzleStatus.Playing, s.Status);
+            Assert.IsNull(s.Hint());
+            Assert.AreEqual(PuzzleStatus.Stuck, s.Status);
+            Assert.IsTrue(s.IsLost);
         }
 
         [Test]

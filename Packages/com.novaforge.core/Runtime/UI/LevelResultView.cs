@@ -41,10 +41,16 @@ namespace NovaForge.UI
         [Tooltip("Star objects in order. Earned stars keep their color; unearned ones are dimmed (or hidden if they have no Graphic).")]
         [SerializeField] private GameObject[] stars = Array.Empty<GameObject>();
         [SerializeField] private TMP_Text rewardLabel;
+        [Tooltip("Optional: object hidden together with the reward label when there is no reward (e.g. the row with the coin icon). Defaults to the label.")]
+        [SerializeField] private GameObject rewardRoot;
         [SerializeField] private Button nextButton;
         [SerializeField] private Button retryButton;
         [SerializeField] private Button homeButton;
         [SerializeField] private Button doubleRewardButton;
+        [Tooltip("Optional: panel whose height follows its content (so a lost level, with fewer rows, has no empty space).")]
+        [SerializeField] private RectTransform fitPanel;
+        [Tooltip("The layout inside fitPanel whose preferred height is used.")]
+        [SerializeField] private RectTransform fitContent;
         [Tooltip("Optional: burst on win.")]
         [SerializeField] private ConfettiBurst confetti;
         [Tooltip("Seconds between earned stars popping in (stars with a UIPopIn).")]
@@ -104,8 +110,18 @@ namespace NovaForge.UI
             if (doubleRewardButton != null)
                 doubleRewardButton.gameObject.SetActive(won && HasReward && Core.Ads != null && Core.Ads.IsRewardedAvailable(AdPlacements.DoubleReward));
 
+            FitPanel();
+
             if (AudioService.Instance != null) AudioService.Instance.PlaySfx(won ? SoundIds.Win : SoundIds.Lose);
             Haptics.Play(won ? HapticStrength.Medium : HapticStrength.Heavy);
+        }
+
+        private void FitPanel()
+        {
+            if (fitPanel == null || fitContent == null) return;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(fitContent);
+            float height = LayoutUtility.GetPreferredHeight(fitContent);
+            if (height > 0f) fitPanel.sizeDelta = new Vector2(fitPanel.sizeDelta.x, height);
         }
 
         private bool HasReward => _hasResult && _result.RewardGranted != null && !_result.RewardGranted.IsEmpty;
@@ -113,7 +129,7 @@ namespace NovaForge.UI
         private void RenderReward()
         {
             if (rewardLabel == null) return;
-            rewardLabel.gameObject.SetActive(HasReward);
+            (rewardRoot != null ? rewardRoot : rewardLabel.gameObject).SetActive(HasReward);
             if (!HasReward) return;
             var bundle = _doubled ? _result.RewardGranted.Scaled(2) : _result.RewardGranted;
             rewardLabel.text = "+" + RewardText.Format(bundle, Core.Localization);
@@ -129,6 +145,7 @@ namespace NovaForge.UI
                 _doubled = true;
                 RenderReward();
                 doubleRewardButton.gameObject.SetActive(false);
+                FitPanel();
                 if (AudioService.Instance != null) AudioService.Instance.PlaySfx(SoundIds.RewardCollect);
             }
             else doubleRewardButton.interactable = true;

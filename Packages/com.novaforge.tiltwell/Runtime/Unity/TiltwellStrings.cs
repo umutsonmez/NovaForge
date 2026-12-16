@@ -12,13 +12,13 @@ namespace NovaForge.Tiltwell.Unity
         public const string Levels = "tiltwell.levels";
         public const string LevelN = "tiltwell.level_n";
         public const string Moves = "tiltwell.moves";
-        public const string Undo = "tiltwell.undo";
-        public const string Restart = "tiltwell.restart";
+        public const string DeadEndTitle = "tiltwell.dead_end";
+        public const string WatchVideo = "tiltwell.watch_video";
         public const string Hint = "tiltwell.hint";
         public const string Stuck = "tiltwell.stuck";
         public const string NoHints = "tiltwell.no_hints";
         public const string OutOfMovesTitle = "tiltwell.out_of_moves";
-        public const string ExtraMovesOffer = "tiltwell.extra_moves_offer";
+        public const string RewindOffer = "tiltwell.rewind_offer";
         public const string Tutorial = "tiltwell.tutorial";
         public const string TutorialMix = "tiltwell.tutorial_mix";
         public const string AllDone = "tiltwell.all_done";
@@ -45,8 +45,8 @@ namespace NovaForge.Tiltwell.Unity
 
         private static readonly string[] Keys =
         {
-            Title, Play, PlayLevel, Levels, LevelN, Moves, Undo, Restart, Hint, Stuck, NoHints, OutOfMovesTitle,
-            ExtraMovesOffer, Tutorial, TutorialMix, AllDone,
+            Title, Play, PlayLevel, Levels, LevelN, Moves, DeadEndTitle, WatchVideo, Hint, Stuck, NoHints, OutOfMovesTitle,
+            RewindOffer, Tutorial, TutorialMix, AllDone,
             "resource.coin", "resource.hint", "shop.hints_3", "shop.hints_10",
             WorldN, TutorialBrown, ColorGuideTitle, ColorGuideText, GotIt,
             TutorialSticky, TutorialArrow, TutorialPaint,
@@ -60,9 +60,9 @@ namespace NovaForge.Tiltwell.Unity
         {
             [Languages.English] = new[]
             {
-                "Tiltwell", "Play", "Play · Level {0}", "Levels", "Level {0}", "Moves {0}/{1}", "Undo", "Restart", "Hint",
-                "No way to finish from here. Undo or restart.", "No hints left.", "Out of moves",
-                "Watch a short video for {0} extra moves?",
+                "Tiltwell", "Play", "Play · Level {0}", "Levels", "Level {0}", "Moves {0}/{1}", "Dead end", "Watch video", "Hint",
+                "No way to finish from here.", "No hints left.", "Out of moves",
+                "Watch a short video to go back to your last good move?",
                 "Swipe to tilt the board. Every drop slides until it hits a wall.",
                 "Drops that collide mix their colors. Fill each well with its color.",
                 "You finished every level!",
@@ -79,9 +79,9 @@ namespace NovaForge.Tiltwell.Unity
             },
             [Languages.Turkish] = new[]
             {
-                "Tiltwell", "Oyna", "Oyna · Bölüm {0}", "Bölümler", "Bölüm {0}", "Hamle {0}/{1}", "Geri al", "Baştan", "İpucu",
-                "Buradan bitirmek mümkün değil. Geri al ya da baştan başla.", "İpucun kalmadı.", "Hamlen bitti",
-                "{0} ek hamle için kısa bir video izlemek ister misin?",
+                "Tiltwell", "Oyna", "Oyna · Bölüm {0}", "Bölümler", "Bölüm {0}", "Hamle {0}/{1}", "Çıkış yok", "Video izle", "İpucu",
+                "Buradan bitirmek mümkün değil.", "İpucun kalmadı.", "Hamlen bitti",
+                "Kısa bir video izleyip son doğru hamlene dönmek ister misin?",
                 "Tahtayı eğmek için kaydır. Her damla duvara çarpana kadar kayar.",
                 "Çarpışan damlaların renkleri karışır. Her kuyuyu kendi rengiyle doldur.",
                 "Bütün bölümleri bitirdin!",
@@ -98,9 +98,9 @@ namespace NovaForge.Tiltwell.Unity
             },
             [Languages.German] = new[]
             {
-                "Tiltwell", "Spielen", "Spielen · Level {0}", "Level", "Level {0}", "Züge {0}/{1}", "Zurück", "Neustart", "Tipp",
-                "Von hier aus ist es nicht lösbar. Mach einen Zug rückgängig oder starte neu.", "Keine Tipps mehr.", "Keine Züge mehr",
-                "Kurzes Video ansehen für {0} zusätzliche Züge?",
+                "Tiltwell", "Spielen", "Spielen · Level {0}", "Level", "Level {0}", "Züge {0}/{1}", "Sackgasse", "Video ansehen", "Tipp",
+                "Von hier aus ist es nicht lösbar.", "Keine Tipps mehr.", "Keine Züge mehr",
+                "Kurzes Video ansehen und zum letzten guten Zug zurückkehren?",
                 "Wische, um das Brett zu kippen. Jeder Tropfen rutscht bis zur Wand.",
                 "Tropfen, die zusammenstoßen, mischen ihre Farben. Fülle jeden Brunnen mit seiner Farbe.",
                 "Du hast alle Level geschafft!",
@@ -117,9 +117,9 @@ namespace NovaForge.Tiltwell.Unity
             },
             [Languages.French] = new[]
             {
-                "Tiltwell", "Jouer", "Jouer · Niveau {0}", "Niveaux", "Niveau {0}", "Coups {0}/{1}", "Annuler", "Recommencer", "Indice",
-                "Impossible de finir d'ici. Annulez ou recommencez.", "Plus d'indices.", "Plus de coups",
-                "Regarder une courte vidéo pour {0} coups supplémentaires ?",
+                "Tiltwell", "Jouer", "Jouer · Niveau {0}", "Niveaux", "Niveau {0}", "Coups {0}/{1}", "Impasse", "Voir la vidéo", "Indice",
+                "Impossible de finir d'ici.", "Plus d'indices.", "Plus de coups",
+                "Regarder une courte vidéo pour revenir à votre dernier bon coup ?",
                 "Glissez pour incliner le plateau. Chaque goutte glisse jusqu'au mur.",
                 "Les gouttes qui se rencontrent mélangent leurs couleurs. Remplissez chaque puits de sa couleur.",
                 "Vous avez terminé tous les niveaux !",
@@ -136,9 +136,9 @@ namespace NovaForge.Tiltwell.Unity
             },
             [Languages.Spanish] = new[]
             {
-                "Tiltwell", "Jugar", "Jugar · Nivel {0}", "Niveles", "Nivel {0}", "Movimientos {0}/{1}", "Deshacer", "Reiniciar", "Pista",
-                "No se puede terminar desde aquí. Deshaz o reinicia.", "No te quedan pistas.", "Sin movimientos",
-                "¿Ver un vídeo corto para {0} movimientos extra?",
+                "Tiltwell", "Jugar", "Jugar · Nivel {0}", "Niveles", "Nivel {0}", "Movimientos {0}/{1}", "Sin salida", "Ver vídeo", "Pista",
+                "No se puede terminar desde aquí.", "No te quedan pistas.", "Sin movimientos",
+                "¿Ver un vídeo corto para volver a tu último buen movimiento?",
                 "Desliza para inclinar el tablero. Cada gota se desliza hasta chocar con una pared.",
                 "Las gotas que chocan mezclan sus colores. Llena cada pozo con su color.",
                 "¡Has completado todos los niveles!",
@@ -155,9 +155,9 @@ namespace NovaForge.Tiltwell.Unity
             },
             [Languages.Portuguese] = new[]
             {
-                "Tiltwell", "Jogar", "Jogar · Fase {0}", "Fases", "Fase {0}", "Movimentos {0}/{1}", "Desfazer", "Reiniciar", "Dica",
-                "Não dá para terminar daqui. Desfaça ou reinicie.", "Você não tem mais dicas.", "Sem movimentos",
-                "Assistir a um vídeo curto para ganhar {0} movimentos extras?",
+                "Tiltwell", "Jogar", "Jogar · Fase {0}", "Fases", "Fase {0}", "Movimentos {0}/{1}", "Sem saída", "Ver vídeo", "Dica",
+                "Não dá para terminar daqui.", "Você não tem mais dicas.", "Sem movimentos",
+                "Assistir a um vídeo curto para voltar ao seu último bom movimento?",
                 "Deslize para inclinar o tabuleiro. Cada gota desliza até bater na parede.",
                 "Gotas que se encontram misturam as cores. Encha cada poço com a sua cor.",
                 "Você concluiu todas as fases!",
@@ -174,9 +174,9 @@ namespace NovaForge.Tiltwell.Unity
             },
             [Languages.Japanese] = new[]
             {
-                "Tiltwell", "プレイ", "プレイ · レベル{0}", "レベル", "レベル{0}", "手数 {0}/{1}", "戻す", "やり直す", "ヒント",
-                "ここからはクリアできません。戻すかやり直してください。", "ヒントがありません。", "手数切れ",
-                "短い動画を見て{0}手追加しますか？",
+                "Tiltwell", "プレイ", "プレイ · レベル{0}", "レベル", "レベル{0}", "手数 {0}/{1}", "行き止まり", "動画を見る", "ヒント",
+                "ここからはクリアできません。", "ヒントがありません。", "手数切れ",
+                "短い動画を見て、最後の正しい手まで戻りますか？",
                 "スワイプでボードを傾けよう。しずくは壁に当たるまですべります。",
                 "ぶつかったしずくは色が混ざります。それぞれの井戸を同じ色で満たそう。",
                 "全レベルクリア！",
@@ -193,9 +193,9 @@ namespace NovaForge.Tiltwell.Unity
             },
             [Languages.Korean] = new[]
             {
-                "Tiltwell", "플레이", "플레이 · 레벨 {0}", "레벨", "레벨 {0}", "이동 {0}/{1}", "되돌리기", "다시 시작", "힌트",
-                "여기서는 끝낼 수 없습니다. 되돌리거나 다시 시작하세요.", "힌트가 없습니다.", "이동 횟수 소진",
-                "짧은 영상을 보고 {0}번 더 이동하시겠습니까?",
+                "Tiltwell", "플레이", "플레이 · 레벨 {0}", "레벨", "레벨 {0}", "이동 {0}/{1}", "막다른 길", "영상 보기", "힌트",
+                "여기서는 끝낼 수 없습니다.", "힌트가 없습니다.", "이동 횟수 소진",
+                "짧은 영상을 보고 마지막으로 올바른 수로 돌아가시겠습니까?",
                 "밀어서 보드를 기울이세요. 물방울은 벽에 닿을 때까지 미끄러집니다.",
                 "부딪힌 물방울은 색이 섞입니다. 각 우물을 같은 색으로 채우세요.",
                 "모든 레벨을 완료했습니다!",

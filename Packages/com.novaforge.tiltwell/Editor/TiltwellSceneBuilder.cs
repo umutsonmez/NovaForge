@@ -556,12 +556,7 @@ namespace NovaForge.Tiltwell.Editor
             UIMenu.Stretch(q.gameObject, help.transform);
             barCard.gameObject.SetActive(false);
 
-            var undo = UIMenu.IconButton(t, "Undo", UIIcons.Undo, UIButtonStyle.Secondary, 140);
-            UIMenu.Place((RectTransform)undo.transform, new Vector2(0.5f, 0), new Vector2(-110, 50), new Vector2(140, 140));
-            ((RectTransform)undo.transform).pivot = new Vector2(0.5f, 0);
-            var restart = UIMenu.IconButton(t, "Restart", UIIcons.Restart, UIButtonStyle.Secondary, 140);
-            UIMenu.Place((RectTransform)restart.transform, new Vector2(0.5f, 0), new Vector2(110, 50), new Vector2(140, 140));
-            ((RectTransform)restart.transform).pivot = new Vector2(0.5f, 0);
+            // No undo/restart buttons by design: a lost attempt offers a rewarded rewind or ends (GameplayView.OnLost).
 
             var so = new SerializedObject(view);
             so.FindProperty("board").objectReferenceValue = boardGo.GetComponent<BoardView>();
@@ -572,8 +567,6 @@ namespace NovaForge.Tiltwell.Editor
             so.FindProperty("messageBubble").objectReferenceValue = bubble.gameObject;
             so.FindProperty("hintCountLabel").objectReferenceValue = hintCount;
             so.FindProperty("homeButton").objectReferenceValue = home;
-            so.FindProperty("undoButton").objectReferenceValue = undo;
-            so.FindProperty("restartButton").objectReferenceValue = restart;
             so.FindProperty("hintButton").objectReferenceValue = hint;
             so.FindProperty("hintArrow").objectReferenceValue = arrow.rectTransform;
             so.FindProperty("recipeBar").objectReferenceValue = barButton;

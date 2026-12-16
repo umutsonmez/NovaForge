@@ -9,7 +9,7 @@ Amaç: platformun her modülünü (ekonomi, ilerleme, günlük ödül, mağaza, 
 - Delik (`x`) damlayı yutar.
 - Hareket bitince tam kendi rengindeki açık kuyuya oturan damla kuyuyu doldurur. Tüm kuyular dolunca bölüm biter.
 - Yıldız: hamle ≤ par → 3, ≤ par+3 → 2, aksi 1. Hamle limiti = par×2+4 (ödüllü reklamla +5).
-- Geri al, yeniden başlat, ipucu (ipucu eşyası harcar; yoksa ödüllü reklam).
+- Geri al ve baştan başla yok (tasarım kararı, 2026-12-09). Hamle bitince ya da bitirmek imkânsızlaşınca (ucuz renk kontrolü veya ipucu aramasının kanıtı) kaybedilir. Ödüllü reklam izlenirse, kalan hamleyle hâlâ bitirilebilen en son duruma dönülür (`PuzzleSession.FindRewindPoint`, reklam oynarken arka planda aranır). İzlemezse kaybetme ekranı açılır (tekrar dene / ana menü). Günlük bulmacada ana menüye dönülür. İpucu: ipucu eşyası harcar, yoksa ödüllü reklam.
 
 ## Özel zeminler (Dünya 6+)
 - `~` **yapışkan** (bal rengi): üstüne giren damla orada durur, sonraki eğişte çıkabilir.
@@ -32,7 +32,7 @@ Sahne elle yapılmaz; builder koddan üretir (`Assets/Tiltwell/Tiltwell.unity`) 
 - **Bölüm haritası (`levels`):** alttan yukarı kıvrılan yol (`UIPolyline`). Geçilen kısım altın, kalan kesik çizgi. Her kademe ayrı renkli "Dünya N" bölgesi ve afişi.
   Kilitli bölüm gri + kilit, geçilen bölüm yıldızlı, aktif bölümde nabız halkası + süzülen işaretçi. Açılışta aktif bölüme kayar.
 - **Oyun:** beyaz panelli tahta, kabarık duvarlar, derin delikler, parlayan kuyular, parlak/gölgeli damlalar, kayarken esneme,
-  birleşme/teslimde parçacık. Üstte ev, bölüm ve hamle chip'leri, rozetli ipucu; altta geri al / baştan; mesaj balonu.
+  birleşme/teslimde parçacık. Üstte ev, bölüm ve hamle chip'leri, rozetli ipucu; mesaj balonu.
 - **Renk öğretimi:**
   - Bölüm 1'de ve karışım gereken ilk bölümde her hamlede bedava yön oku çıkar.
   - Karışım gereken ilk bölümde bir kez renk rehberi (`color_guide` popup'ı) açılır: kırmızı+sarı=turuncu, kırmızı+mavi=mor, sarı+mavi=yeşil.
@@ -85,7 +85,7 @@ Release build için `privacyPolicyUrl` (https) zorunlu; yoksa Core doğrulaması
 
 ## Testler
 - dotnet: 34 test (kural, solver, oturum, renk tarifi, özel zemin, günlük bulmaca, dünya sandığı, görünüm).
-- Unity PlayMode `TiltwellPlayTests`: gerçek sahne; günlük ödül popup'ı → Play → bölüm 1'i solver hamleleriyle çöz → 3 yıldız + coin → Next ile bölüm 2. Ayrıca geri al ve ipucu harcama.
+- Unity PlayMode `TiltwellPlayTests`: gerçek sahne; günlük ödül popup'ı → Play → bölüm 1'i solver hamleleriyle çöz → 3 yıldız + coin → Next ile bölüm 2. Ayrıca geri al/baştan butonu olmadığı ve ipucu harcama.
 
 ## Eksikler (dürüst liste)
 - Uygulama ikonu, splash ve mağaza görselleri yok.

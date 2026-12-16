@@ -33,4 +33,4 @@ Tiltwell rahatlatıcı bir renk bulmacası. Tahtayı dört yöne eğdiğinde bü
 - Her gün yeni bir bulmaca ve seri ödülleri.
 - Dünyayı bitirince açılan hazine sandıkları.
 - Gözlü, jöle, baloncuk ve yıldız damla görünümleri.
-- Takıldığında ipucu ve geri alma. Zaman baskısı yok.
+- Takıldığında ipucu. Hamlen biterse kısa bir videoyla son doğru hamlene dönebilirsin. Zaman baskısı yok.

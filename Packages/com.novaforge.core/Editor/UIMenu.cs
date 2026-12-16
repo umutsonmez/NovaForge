@@ -217,6 +217,9 @@ namespace NovaForge.Editor
             for (int i = 0; i < 3; i++) starsProp.GetArrayElementAtIndex(i).objectReferenceValue = stars[i];
             so.FindProperty("unearnedStarAlpha").floatValue = 0f;
             so.FindProperty("rewardLabel").objectReferenceValue = reward;
+            so.FindProperty("rewardRoot").objectReferenceValue = rewardRow.gameObject;
+            so.FindProperty("fitPanel").objectReferenceValue = (RectTransform)panel.parent;
+            so.FindProperty("fitContent").objectReferenceValue = (RectTransform)panel;
             so.FindProperty("nextButton").objectReferenceValue = next;
             so.FindProperty("retryButton").objectReferenceValue = retry;
             so.FindProperty("homeButton").objectReferenceValue = home;

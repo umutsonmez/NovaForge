@@ -90,7 +90,7 @@ namespace NovaForge.Tiltwell.PlayTests
         }
 
         [UnityTest]
-        public IEnumerator Undo_Restart_AndHintSpendsAHint()
+        public IEnumerator NoUndoButtons_AndHintSpendsAHint()
         {
             var nav = UIManager.Instance.Navigation;
             var core = NovaForgeApp.Core;
@@ -103,8 +103,8 @@ namespace NovaForge.Tiltwell.PlayTests
             game.Input(move);
             yield return WaitUntil(() => !game.IsAnimating, "animation");
             Assert.AreEqual(1, game.Session.Moves);
-            Find<Button>("Gameplay/Undo").onClick.Invoke();
-            Assert.AreEqual(0, game.Session.Moves);
+            var root = Object.FindAnyObjectByType<UIManager>().transform;
+            Assert.IsFalse(root.GetComponentsInChildren<Transform>(true).Any(x => x.name == "Undo" || x.name == "Restart"), "no undo/restart by design");
 
             long hints = core.Economy.GetBalance(TiltwellIds.Hint);
             Find<Button>("Gameplay/Hint").onClick.Invoke();
